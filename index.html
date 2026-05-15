@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Noah Tech Solutions | Atención al Usuario</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f6f9;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            color: #1e293b;
+        }
+
+        .logo-text span {
+            color: #3b82f6;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+        }
+
+        .btn-acceder {
+            background: #3b82f6;
+            color: white !important;
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .btn-acceder:hover {
+            background: #2563eb;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 120px 2rem 80px;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 2rem;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h1 span {
+            color: #3b82f6;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid #3b82f6;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+        /* Beneficios */
+        .benefits {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: #1e293b;
+        }
+
+        .section-title span {
+            color: #3b82f6;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: #3b82f6;
+        }
+
+        /* Cómo funciona */
+        .how-it-works {
+            background: white;
+            padding: 4rem 2rem;
+        }
+
+        .steps {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .step {
+            padding: 1rem;
+        }
+
+        .step-number {
+            background: #3b82f6;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        /* Dashboard preview */
+        .preview {
+            padding: 4rem 2rem;
+            background: #f4f6f9;
+            text-align: center;
+        }
+
+        .preview-card {
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .preview-inner {
+            background: #f4f6f9;
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .stat-card h3 {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .stat-card p {
+            font-size: 2rem;
+            color: #3b82f6;
+            font-weight: bold;
+        }
+
+        .recent-activity {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        /* Testimonios */
+        .testimonials {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            margin-top: 1rem;
+            font-weight: bold;
+            color: #3b82f6;
+        }
+
+        /* Contacto */
+        .contact {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f4f6f9;
+            padding: 2rem;
+            border-radius: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .btn-submit {
+            background: #3b82f6;
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background: #2563eb;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .hero-container {
+                text-align: center;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+       <div class="logo">
+    <img src="logo.png.png" alt="Noah Tech Solutions" style="height: 45px;">
+
+</div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#beneficios">Beneficios</a>
+            <a href="#como-funciona">¿Cómo funciona?</a>
+            <a href="#testimonios">Testimonios</a>
+            <a href="#contacto">Contacto</a>
+            <a href="#" class="btn-acceder">Acceder al sistema</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>Noah Tech <span>Solutions</span></h1>
+                <p>Sistema de Gestión de Atención al Usuario. Optimiza la gestión de solicitudes en tu institución educativa con nuestra tecnología de vanguardia.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">Solicitar demo</a>
+                    <a href="#" class="btn-secondary">Conocer más</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=600" alt="Atención al usuario">
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section id="beneficios" class="benefits">
+        <h2 class="section-title">Beneficios de <span>Noah Tech</span></h2>
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Registro rápido</h3>
+                <p>Crea solicitudes de atención en menos de 2 minutos con nuestro formulario intuitivo.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Dashboard en tiempo real</h3>
+                <p>Visualiza indicadores clave: total usuarios, solicitudes activas y completadas.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔍</div>
+                <h3>Búsqueda avanzada</h3>
+                <p>Localiza usuarios por nombre, correo o ID de forma instantánea.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📜</div>
+                <h3>Historial completo</h3>
+                <p>Todas las solicitudes quedan registradas con su estado y prioridad.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section id="como-funciona" class="how-it-works">
+        <h2 class="section-title">¿Cómo funciona <span>Noah Tech</span>?</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Inicia sesión</h3>
+                <p>Accede con tus credenciales como administrativo.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Busca al usuario</h3>
+                <p>Encuentra rápidamente al alumno, padre o docente.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Registra la solicitud</h3>
+                <p>Completa el formulario con tipo, prioridad y descripción.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Da seguimiento</h3>
+                <p>Actualiza estados y revisa el historial en todo momento.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vista previa del dashboard -->
+    <section class="preview">
+        <h2 class="section-title">Panel de control <span>Noah Tech</span></h2>
+        <p style="margin-bottom: 1rem;">Así se ve el sistema de gestión que implementarás</p>
+        <div class="preview-card">
+            <div class="preview-inner">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Usuarios</h3>
+                        <p>1,247</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Solicitudes Activas</h3>
+                        <p>89</p>
+                    </div>
+                </div>
+                <div class="recent-activity">
+                    <p><strong>Actividad Reciente:</strong> María González - Solicitud de certificado (Completado)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonios" class="testimonials">
+        <h2 class="section-title">Lo que dicen de <span>Noah Tech</span></h2>
+        <div class="testimonial-cards">
+            <div class="testimonial">
+                "El sistema ha reducido el tiempo de atención en un 60%. Ahora podemos gestionar todas las solicitudes de forma organizada."
+                <div class="testimonial-author">– María López, Coordinadora</div>
+            </div>
+            <div class="testimonial">
+                "La búsqueda de usuarios es rapidísima y el historial nos permite dar seguimiento a cada caso. Muy recomendable."
+                <div class="testimonial-author">– Carlos Rodríguez, Administrador</div>
+            </div>
+            <div class="testimonial">
+                "Noah Tech Solutions transformó nuestra gestión. El dashboard nos da métricas claras para mejorar procesos."
+                <div class="testimonial-author">– Ana Martínez, Directora</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contact">
+        <h2 class="section-title">¿Quieres más información?</h2>
+        <div class="contact-form">
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo *</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje *</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Enviar mensaje</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: #64748b;">
+                *Próximamente recibirás respuesta del equipo Noah Tech Solutions.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Noah Tech Solutions. Todos los derechos reservados.</p>
+        <p style="margin-top: 0.5rem;">Tecnología para optimizar la gestión educativa</p>
+    </footer>
+
+    <script>
+        // Smooth scroll para los enlaces del navbar
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Mensaje de demo
+        document.querySelectorAll('.btn-primary, .btn-acceder, .btn-secondary').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if(this.classList.contains('btn-acceder') || this.classList.contains('btn-primary')) {
+                    e.preventDefault();
+                    alert('🚀 Noah Tech Solutions: Próximamente podrás acceder al sistema completo. Por ahora, explora nuestra landing page.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
